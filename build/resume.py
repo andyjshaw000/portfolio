@@ -1,4 +1,4 @@
-"""Builds assets/Andy_Shaw_Resume.pdf from the latest General resume (Nov 2026, with the kndi update).
+"""Builds assets/Andy_Shaw_Resume.pdf from the latest General resume (Dec 2026: capitalized skill items, AI line).
 
 The contact email comes from PORTFOLIO_EMAIL so it isn't stored in this script.
 Run: PORTFOLIO_EMAIL=you@example.com python3 build/resume.py
@@ -54,10 +54,11 @@ EDUCATION = [
 ]
 
 SKILLS = [
-    ("Research", "Experimental design, cohort analysis, power analysis, surveys, interviews, usability testing"),
-    ("Operations", "Prolific, Qualtrics, Ethnio, Dscout, UserTesting, REDCap, recruiting and screening, ethics review"),
-    ("Technical", "SQL, PostHog, R, Python, React Native, Supabase, Git, Figma, Excel, AI coding tools"),
-    ("Audio", "Max/MSP, IRCAM Spat5, SenseLab, ambisonics, binaural rendering, multichannel capture, Audacity, Reaper"),
+    ("Research", "Experimental design, Cohort analysis, Power analysis, Surveys, Interviews, Usability testing"),
+    ("Operations", "Prolific, Qualtrics, Ethnio, Dscout, UserTesting, REDCap, Recruiting and screening, Ethics review"),
+    ("Technical", "SQL, PostHog, R, Python, React Native, Supabase, Git, Figma, Excel"),
+    ("AI", "AI coding tools (Claude Code), LLM automation, AI chatbots"),
+    ("Audio", "Max/MSP, IRCAM Spat5, SenseLab, Ambisonics, Binaural rendering, Multichannel capture, Audacity, Reaper"),
 ]
 
 
