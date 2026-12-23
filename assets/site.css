@@ -176,6 +176,15 @@ section.impact{padding:0;background:var(--surface)}
 .did{list-style:none;margin:var(--s5) 0 28px;border-top:1px solid var(--line)}
 .did li{display:grid;grid-template-columns:110px 1fr;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--line);font-size:15px}
 .did b{font-family:var(--mono);font-weight:500;font-size:var(--t-xs);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:3px}
+.prose .did{margin:var(--s5) 0}
+.compare{margin:var(--s5) 0;padding:var(--s5);border:1px solid var(--line);background:var(--surface)}
+.compare-h{margin-bottom:var(--s4);font-family:var(--mono);font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.cs-sec .compare ul{list-style:none;margin:0;display:grid;gap:var(--s4)}
+.cs-sec .compare li{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px var(--s4);margin:0}
+.compare li b{font-family:var(--display);font-size:30px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.compare li i{grid-column:1/-1;display:block;height:12px;background:var(--muted)}
+.compare li.hi b{color:var(--accent)}
+.compare li.hi i{background:var(--accent)}
 .stats{display:flex;gap:36px;flex-wrap:wrap;margin-bottom:28px}
 .stat b{display:block;font-family:var(--display);font-weight:700;letter-spacing:-.04em;font-size:34px;line-height:1}
 .stat span{font-size:13px;color:var(--muted)}
@@ -249,7 +258,10 @@ section.impact{padding:0;background:var(--surface)}
 .about-grid{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
 .portrait{aspect-ratio:3/4;overflow:hidden;background:var(--well);border:1px solid var(--line)}
 .portrait img{width:100%;height:100%;object-fit:cover}
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:28px var(--s6);margin-top:40px}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:28px var(--s6);margin-top:var(--s5)}
+.sub-h{margin:var(--s7) 0 0;font-size:20px}
+.xp li b{font-weight:600;color:var(--ink)}
+.skills .pills span{color:var(--ink-2);background:var(--bg);font-size:13px}
 .skills .sk{margin-bottom:var(--s2);font-family:var(--mono);font-weight:500;font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .skills p{font-size:15px}
 
@@ -311,10 +323,14 @@ section.impact{padding:0;background:var(--surface)}
 .toc a{padding:4px 0;border-bottom:2px solid transparent;font-size:var(--t-sm);color:var(--muted);text-decoration:none;white-space:nowrap;transition:color var(--fast),border-color var(--med)}
 .toc a:hover{color:var(--ink)}
 .toc a.on{color:var(--ink)}
-.cs-sec{padding:80px 0;border-top:1px solid var(--line)}
+.cs-sec{padding:var(--s8) 0;border-top:1px solid var(--line)}
 .cs-sec:first-of-type{border-top:none}
 .cs-sec[id]{scroll-margin-top:120px}
-.cs-sec h2{font-size:clamp(26px,3vw,36px);margin-bottom:20px}
+.cs-sec h2{font-size:clamp(26px,3vw,36px);margin-bottom:20px;max-width:24ch;text-wrap:balance}
+.cs-sec .label{margin-bottom:var(--s3)}
+.cs-sec .did{margin:var(--s5) 0;font-size:var(--t-base)}
+.cs-sec .did li{margin:0}
+.cs-sec .did span b{all:unset;font-weight:600}
 .cs-sec p{margin-bottom:18px;font-size:var(--t-md)}
 .cs-sec ul,.cs-sec ol{margin:var(--s2) 0 20px 22px;font-size:var(--t-base)}
 .cs-sec li{margin-bottom:var(--s3)}

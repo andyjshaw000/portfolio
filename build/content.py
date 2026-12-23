@@ -569,8 +569,12 @@ KNDI = dict(
       ("figs",3,[(K+"home.jpg","Home: your groups and schedules"),(K+"group.jpg","One page for the whole trip"),(K+"sched.jpg","See who's going to which set")],"","9/19.5",False),
     ]),
     ("My role", [
-      ("p","I'm a co-founder, and I work as both the team's product manager and its main developer. On the original SwiftUI app I wrote <b>647 of 1,264 commits</b>. In May 2026 we started rebuilding the whole app from scratch in React Native and Expo, using the SwiftUI app as the reference for how everything should behave across about 40 feature areas, and built it for both iOS and Android. Across both versions I've written <b>5,491 of 7,643 commits (72%)</b>."),
-      ("p","I build with AI coding tools, which is how one person ships this much. My time goes into deciding what to build, testing how it feels, and fixing what breaks."),
+      ("p","I'm a co-founder, and I work as both the team's product manager and its main developer. My time goes into deciding what to build, testing how it feels, and fixing what breaks. I build with AI coding tools, which is how one person ships this much."),
+      ("rows",[
+        ("Overall","I've written <b>5,491 of 7,643 commits (72%)</b> across both versions."),
+        ("Version 1","The original SwiftUI app, where I wrote 647 of 1,264 commits."),
+        ("Version 2","A full rebuild in React Native and Expo, started in May 2026. It matches the first app across about 40 feature areas and runs on iOS and Android."),
+      ]),
       ("p","The areas I owned:"),
       ("ul",[
         "<b>Group chat and DMs.</b> Realtime messages, typing indicators, @mentions, polls, voice messages, reactions, and read receipts.",
@@ -581,6 +585,14 @@ KNDI = dict(
         "<b>App Store launch.</b> I led submission, including the moderation policy and DMCA registration.",
       ]),
       ("figs",2,[(K+"chat.jpg","Making plans in the group chat"),(K+"map.jpg","Dropping a meetup spot on the festival map")],"","9/19.5",False),
+    ]),
+    ("What the data told us", [
+      ("p","Once people were using the app, I ran a cohort study on 251 signups to see who stuck around."),
+      ("compare","Came back in week one",[("Joined a group on day one",44),("Everyone else",15)]),
+      ("ul",[
+        "<b>What I changed.</b> Onboarding now gets new users into a group first.",
+        "<b>What it doesn't prove.</b> This is a correlation. People who join a group on day one may just be more motivated, but the gap was big enough to act on.",
+      ]),
     ]),
     ("Kandi, but digital", [
       ("p","Kandi trading is the heart of festival culture, so I didn't want to replace it. You design a bracelet bead by bead, then trade it by scanning each other's phones in person. Each trade saves a memory of who you met and what they wrote."),
@@ -597,11 +609,6 @@ KNDI = dict(
         "<b>Rank festival lineups by Spotify monthly listeners</b>, so the artists people know show up first.",
       ]),
     ]),
-    ("What the data told us", [
-      ("p","Once people were using the app, I ran a cohort study on 251 signups to see who stuck around. New users who joined a group on their first day came back in week one at <b>44%</b>, compared with <b>15%</b> for everyone else."),
-      ("p","That's a correlation. It doesn't prove joining a group makes people come back, since people who join on day one may just be more motivated. But the gap was big enough to act on, so I reshaped onboarding around getting new users into a group first."),
-      ("p","kndi has about <b>560 users</b> now."),
-    ]),
     ("Community and growth", [
       ("p","Events, lineups, and artists sync in automatically from 9+ festival and music sources, so groups start with real set times. Matching the same artist across sources was messy, so I used fuzzy matching to fix wrong streaming links on about 12% of artists."),
       ("p","Profiles, ranks, and a trading leaderboard give people a reason to keep coming back."),
@@ -609,9 +616,12 @@ KNDI = dict(
       ("p","The growth plan focuses on local network effects and Insomniac events, since kndi works best when a whole crew downloads it before the same show."),
     ]),
     ("Keeping quality up", [
-      ("p","With six people shipping fast, the same bugs kept coming back. I set up automated guardrails: a script that scans for known performance and reliability bugs and runs on every edit, every push, and in CI. The rebuild has over 1,300 test files."),
-      ("p","Later I prioritized a full audit of the rebuild, from the app down to the database. It confirmed 214 issues, and 172 are fixed, including 5 database functions that anyone could call."),
-      ("p","Rebuilding a live app is risky, so the SwiftUI version stayed the reference the whole way. Each screen in the rebuild had to match how the original behaved before it shipped."),
+      ("ul",[
+        "<b>Guardrails.</b> With six people shipping fast, the same bugs kept coming back. I set up a script that scans for known performance and reliability bugs on every edit, every push, and in CI.",
+        "<b>A full audit.</b> I prioritized a check of the whole rebuild, from the app down to the database. It confirmed 214 issues, and 172 are fixed, including 5 database functions that anyone could call.",
+        "<b>A safe rebuild.</b> The SwiftUI version stayed the reference the whole way. Each screen had to match how the original behaved before it shipped.",
+        "<b>Tests.</b> The rebuild has over 1,300 test files.",
+      ]),
     ]),
     ("The App Store listing", [
       ("slider",[K+f"store-panel-0{i}.jpg" for i in range(6, 10)],"The rest of our App Store screenshots (the first five are at the top)","9/19.5"),
@@ -624,3 +634,72 @@ ORDER.insert(0, "kndi")
 TLDR["kndi"] = ("Festival plans live in messy group chats, and kandi trades get forgotten.",
                "Ran a 251-signup cohort study that reshaped onboarding, and wrote 72% of the commits across the SwiftUI app and its React Native rebuild.",
                "Version 2 is live on the App Store with about 560 users and a 4.9 rating.")
+
+# Each section gets a small topic label plus a headline that says what happened,
+# so someone who only reads the headlines still gets the story.
+TAKEAWAYS = {
+  "kndi": {
+    "Why I built it": "Festival planning falls apart in the group chat",
+    "My role": "I decide what to build, then build most of it",
+    "What the data told us": "People who join a group on day one come back more",
+    "Kandi, but digital": "Trades still happen in person. The app keeps the memory",
+    "Small product calls": "Six small decisions that shape how it feels",
+    "Community and growth": "Real set times from 9+ sources",
+    "Keeping quality up": "172 of 214 audit issues fixed",
+    "The App Store listing": "Live now, and the next problem is growth",
+  },
+  "bundling": {
+    "The ask": "Find out what shoppers want before building it",
+    "Planning and recruiting": "Two phases: interviews for the why, concept tests for what works",
+    "Interviews and concept tests": "Six interviews, then six people comparing three designs",
+    "Working with design": "Mockups were ready before every round",
+    "What we learned": "Shoppers want bundles they can find, change, and save money on",
+    "Recommendations and impact": "Six recommendations, most of them live by August 2023",
+    "What I'd do differently": "Neutral recruiting titles, and more detours",
+  },
+  "save-for-later": {
+    "The ask": "Would saving items fit how people already shop?",
+    "Approach": "One 30-minute session for both the why and the how",
+    "The prototype": "Mockups people could actually use",
+    "What we learned": "People want real lists, and price gets them to buy",
+    "Recommendations": "Eight recommendations, from named lists to sale alerts",
+    "What I learned": "One unclear icon can sink a feature",
+    "What I'd do differently": "Stay with the designers past the report",
+  },
+  "pdp-redesign": {
+    "The ask": "Base the redesign on evidence, not opinions",
+    "Competitive analysis": "12 apps scored against Baymard's research",
+    "What I found": "Big photos were common. Almost nothing else was consistent",
+    "The presentation": "A 25-slide deck for stakeholders",
+    "The outcome": "The redesigned page went live in August 2023",
+    "What I'd do differently": "Show a mockup, not just a slide",
+  },
+  "kuow": {
+    "Planning": "Two tracks: fix the app, and reach people outside it",
+    "Research": "We built on what the last team found",
+    "Interviews and usability tests": "Eight sessions on how people get and trust news",
+    "Personas, IA, and flows": "Three personas built around news habits",
+    "Wireframes": "Paper first, then Figma",
+    "Beyond the app": "Meeting younger people on Instagram and TikTok",
+    "Testing": "Six people tested it, and we changed what tripped them up",
+    "Showcase": "Pitched to our sponsor and a panel of judges",
+    "What I'd do differently": "Spend more time on the UI",
+  },
+}
+
+# Shorter names for the sticky section menu, so it fits on one line.
+SHORT = {
+  "Planning and recruiting": "Planning",
+  "Interviews and concept tests": "Sessions",
+  "Recommendations and impact": "Impact",
+  "Interviews and usability tests": "Interviews",
+  "Personas, IA, and flows": "Personas",
+  "What I'd do differently": "Next time",
+  "What the data told us": "Data",
+  "Small product calls": "Product calls",
+  "Community and growth": "Growth",
+  "Keeping quality up": "Quality",
+  "The App Store listing": "App Store",
+  "Working with the library's creator": "Library creator",
+  "Coming back to it in 2026": "2026 update",
+}

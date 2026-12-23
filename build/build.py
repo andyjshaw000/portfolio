@@ -1,6 +1,6 @@
 import html, os, sys, hashlib
 sys.path.insert(0, os.path.dirname(__file__))
-from content import PROJECTS, ORDER, m, TLDR
+from content import PROJECTS, ORDER, m, TLDR, TAKEAWAYS, SHORT
 
 OUT = os.environ.get("OUT_DIR") or os.path.join(os.path.dirname(__file__), "..")
 SRC = os.path.join(os.path.dirname(__file__), "..")
@@ -127,6 +127,12 @@ def block(b):
         return f"<p>{b[1]}</p>"
     if t in ("ul", "ol"):
         return f"<{t}>" + "".join(f"<li>{x}</li>" for x in b[1]) + f"</{t}>"
+    if t == "rows":
+        return '<ul class="did">' + "".join(f"<li><b>{k}</b><span>{v}</span></li>" for k, v in b[1]) + "</ul>"
+    if t == "compare":
+        rows = "".join(f'<li{" class=hi" if i == 0 else ""}><span>{k}</span><b>{v}%</b><i style="width:{v}%" aria-hidden="true"></i></li>'
+                       for i, (k, v) in enumerate(b[2]))
+        return f'<div class="compare"><div class="compare-h">{b[1]}</div><ul>{rows}</ul></div>'
     if t == "fig":
         _, mid, cap = b
         tag, z = img(mid, cap=cap, w=1800)
@@ -165,7 +171,7 @@ def case_page(p):
     next_p = BYSLUG[ORDER[i + 1]] if i < len(ORDER) - 1 else None
     facts = "".join(f"<div><b>{k}</b><span>{v}</span></div>" for k, v in p["facts"])
     t = TLDR[p["slug"]]
-    words = sum(len(str(b[1]).split()) for _, bl in p["sections"] for b in bl if b[0] in ("p","ul","ol"))
+    words = sum(len(str(b[1]).split()) for _, bl in p["sections"] for b in bl if b[0] in ("p","ul","ol","rows"))
     mins = max(2, round(words / 220))
     outcome = (f'<div class="glance"><div class="glance-h"><span>At a glance</span><span>{mins} min read</span></div>'
                f'<div class="glance-g"><div><b>Problem</b><p>{t[0]}</p></div><div><b>What I did</b><p>{t[1]}</p></div>'
@@ -181,11 +187,13 @@ def case_page(p):
         cover_html = f'<div class="wrap"><div class="cs-strip">{cells}</div></div>'
     else:
         cover_html = f'<div class="wrap"><div class="cs-cover"><div class="ph"{cz} style="cursor:zoom-in">{ctag}</div></div></div>'
-    toc = "".join(f'<a href="#{anchor(h)}">{h}</a>' for h, _ in p["sections"])
+    toc = "".join(f'<a href="#{anchor(h)}">{SHORT.get(h, h)}</a>' for h, _ in p["sections"])
     secs = []
     for h, blocks in p["sections"]:
         body = "".join(block(b) for b in blocks)
-        secs.append(f'<section class="cs-sec" id="{anchor(h)}"><div class="wrap narrow"><h2>{h}</h2>{body}</div></section>')
+        take = TAKEAWAYS.get(p["slug"], {}).get(h)
+        head = f'<div class="label">{h}</div><h2>{take}</h2>' if take else f"<h2>{h}</h2>"
+        secs.append(f'<section class="cs-sec" id="{anchor(h)}"><div class="wrap narrow">{head}{body}</div></section>')
     nxt = ""
     if prev_p:
         nxt += f'<a href="{prev_p["slug"]}.html"><span>← Previous</span><b>{prev_p["title"]}</b></a>'
@@ -262,7 +270,7 @@ def home():
  <div class="hero-main">
   <div class="status"><span class="dot"></span>Open to Product Manager, Program Manager, and UX Researcher roles.</div>
   <h1>I research how people use products, and I <em>build</em> them too.</h1>
-  <p class="lede">I'm Andy. I ran UX research studies at <strong>Meta Reality Labs</strong> for AR/VR and smart glasses for two and a half years, and on the side I co-founded <strong>kndi</strong>, where I'm the product manager and main developer. It's a live iPhone app for planning festivals with friends. Now I want a role where I help decide what gets built, not just test it after.</p>
+  <p class="lede">I'm Andy. I spent two and a half years running UX research at <strong>Meta Reality Labs</strong> for AR/VR and smart glasses. On the side I co-founded <strong>kndi</strong>, a live iPhone app for planning festivals with friends. Now I want a role where I help decide what gets built.</p>
   <div class="btns hero-cta">
     <a class="btn solid" href="#work">See my work ↓</a>
     <a class="btn" href="assets/Andy_Shaw_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
@@ -305,8 +313,7 @@ def home():
         <span class="tag">Side project · iOS · Live</span>
         <h3>kndi</h3>
         <div class="sub">Plan festivals with your friends.</div>
-        <p>Planning a festival with a group usually means a messy group chat, five screenshots of the set times, and nobody knowing where to meet. kndi puts all of that in one place. Every event gets a group with chat, polls, a shared schedule, and an album, and you get a heads up when two sets you picked overlap.</p>
-        <p>It also brings kandi trading into the app. You design digital beads and trade them by scanning each other's codes in person. The goal was never to replace the real thing. It's a way to keep the memory of who you met.</p>
+        <p>One place for the group chat, polls, shared schedule, and album, instead of a messy thread and five screenshots of the set times. You can also design digital kandi and trade it in person by scanning each other's codes.</p>
         <ul class="did">
           <li><b>Product</b><span>Decide what to build and what to cut. A cohort study of 251 signups showed new users who join a group on day one come back at 44% vs 15%, so onboarding now leads with groups.</span></li>
           <li><b>Build</b><span>Co-founder, PM, and developer on a team of six: 72% of commits across the SwiftUI app and its React Native rebuild, including chat, the design system, kandi, and push.</span></li>
@@ -345,10 +352,15 @@ def home():
         </div>
       </div>
       <div class="prose">
-        <p>I joined Meta to support research studies. Within four months, I took ownership of my team's UX research work instead of rotating across teams, and ran it until my contract ended in November 2026.</p>
-        <p>I ran studies end to end: writing the procedures, building screeners and surveys in Qualtrics, recruiting through Prolific or our internal pool, running sessions in the lab, and doing the first round of analysis in R and Python. That work went straight to the research scientists who used it to shape product proposals for AR/VR and smart glasses.</p>
-        <p>I care a lot about data you can trust. I built headphone screeners, catch trials, and hidden references into studies, which in one case narrowed 146 recruits to 98 reliable participants. I used the standard methods from audio research, like MUSHRA listening tests, MaxDiff, and paired comparisons, and ran sessions in 8+ labs, including an anechoic chamber, plus people's homes and live cafeterias.</p>
-        <p>I also owned the team's documentation. I wrote 101 of the wiki's 113 revisions, consolidated 40+ documents into 10 role-based categories, and built a training curriculum so panel studies became a job other assistants could be trained into, not a one-person job. I used AI where it saved the team time: an LLM that tracks document status, a chatbot that answers common equipment and process questions, and a digest of meeting notes.</p>
+        <p>I joined to support research studies. Within four months I owned my team's UX research work, and I ran it until my contract ended in November 2026.</p>
+        <ul class="did">
+          <li><b>Impact</b><span>Findings I contributed to moved several features from prototyping into product development. One study informed onboarding in the Meta AI app for smart glasses.</span></li>
+          <li><b>Studies</b><span>Ran them end to end: procedures, Qualtrics surveys, recruiting, lab sessions, and first-round analysis in R and Python.</span></li>
+          <li><b>Data quality</b><span>Built in headphone screeners, catch trials, and hidden references. In one study that narrowed 146 recruits to 98 reliable participants.</span></li>
+          <li><b>Methods</b><span>MUSHRA listening tests, MaxDiff, and paired comparisons, in 8+ labs, people's homes, and live cafeterias.</span></li>
+          <li><b>Team</b><span>Sorted 40+ scattered documents into 10 role-based categories, and built the training that let other assistants run panel studies.</span></li>
+          <li><b>AI tools</b><span>An LLM that tracks document status, a chatbot for common equipment questions, and a digest of meeting notes.</span></li>
+        </ul>
         <p class="note">Most of this work is under NDA, so I keep it high level here. I'm happy to walk through how I run a study when we talk.</p>
       </div>
     </div>
@@ -386,40 +398,45 @@ def home():
         <div class="role">Human Subjects Research Assistant II (UX research)</div>
         <div class="org">Meta Reality Labs, Redmond (contract via H10)</div>
         <ul>
-          <li>Took ownership of my team's UX research work within four months, running studies from pilot to readout.</li>
-          <li>Ran 300+ participant sessions across 30+ audio study designs, and built 90 surveys that collected 3,500+ responses.</li>
-          <li>Contributed to research reports whose findings moved several features into product development, and one informed onboarding in the Meta AI app for smart glasses.</li>
-          <li>Narrowed 146 recruits to 98 reliable participants with headphone screeners, catch trials, and hidden references.</li>
-          <li>Turned panel studies into a function other assistants could staff with a tiered training curriculum, and wrote 101 of 113 wiki revisions.</li>
+          <li><b>Owned my team's UX research work</b> within four months, running studies from pilot to readout.</li>
+          <li><b>Ran 300+ participant sessions</b> across 30+ audio study designs, and built 90 surveys that collected 3,500+ responses.</li>
+          <li><b>Contributed to research that moved several features into product development</b>, and one study informed onboarding in the Meta AI app for smart glasses.</li>
         </ul></div></li>
       <li><span class="when">Apr 2026 to now</span><div>
         <div class="role">Co-founder, product manager, and developer</div>
         <div class="org">kndi, iOS app (volunteer team of 6)</div>
         <ul>
-          <li>Found in a cohort study of 251 signups that new users who join a group on day 0 come back in week 1 at 44% vs 15%, and reshaped onboarding around it.</li>
-          <li>Shipped to about 560 users with a 4.9-star App Store rating while writing 72% of all commits (5,491 of 7,643) across the SwiftUI app and its React Native rebuild.</li>
-          <li>Prioritized and fixed 172 of 214 issues from a full-stack audit, and led App Store submission.</li>
+          <li><b>Reshaped onboarding</b> after a 251-signup cohort study showed day-one group joiners come back at 44% vs 15%.</li>
+          <li><b>Shipped to about 560 users</b> with a 4.9-star App Store rating, writing 72% of all commits.</li>
+          <li><b>Led App Store submission</b>, and prioritized a full-stack audit that fixed 172 of 214 issues.</li>
         </ul></div></li>
       <li><span class="when">Nov 2023 to May 2024</span><div>
         <div class="role">UX Moderator (6-month contract)</div>
         <div class="org">User Research International, Redmond</div>
         <ul>
-          <li>Moderated 80+ in-person usability studies, interviews, and benchmarks on prototype electronics in 6 months.</li>
-          <li>Synthesized session data into stakeholder reports for major tech clients with prioritized UX recommendations.</li>
-          <li>Led interviews on my own, with findings going straight to the client's in-house UX researcher.</li>
+          <li><b>Moderated 80+ in-person sessions</b>: usability studies, interviews, and benchmarks on prototype electronics in 6 months.</li>
+          <li><b>Wrote stakeholder reports</b> for major tech clients with prioritized UX recommendations.</li>
+          <li><b>Led interviews on my own</b>, with findings going straight to the client's in-house UX researcher.</li>
         </ul></div></li>
       <li><span class="when">Jun 2022 to Aug 2022</span><div>
         <div class="role">UX Research Intern</div>
         <div class="org">Gopuff, remote</div>
         <ul>
-          <li>Led discovery research on Save For Later, which the team projected at about $16M in annual revenue.</li>
-          <li>Produced 40+ recommendations. Bundling and product page work shipped.</li>
+          <li><b>Led discovery research on Save For Later</b>, which the team projected at about $16M in annual revenue.</li>
+          <li><b>Made 40+ recommendations.</b> The bundling and product page work shipped.</li>
         </ul></div></li>
       <li><span class="when">2019 to 2023</span><div>
         <div class="role">B.S. Human Centered Design &amp; Engineering, Cum Laude</div>
         <div class="org">University of Washington. HCI option, Mathematics minor</div>
       </div></li>
     </ul>
+    <h3 class="sub-h">Skills</h3>
+    <div class="skills">
+      <div><h3 class="sk">Research</h3><div class="pills"><span>Study design</span><span>Interviews</span><span>Usability tests</span><span>Concept tests</span><span>Surveys</span><span>Heuristic evaluation</span><span>Competitive analysis</span><span>Personas</span></div></div>
+      <div><h3 class="sk">Data and code</h3><div class="pills"><span>R</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>Java</span><span>HTML/CSS</span><span>Git</span><span>AI coding tools (Claude Code)</span><span>LLM automation</span></div></div>
+      <div><h3 class="sk">Design</h3><div class="pills"><span>Figma</span><span>Miro</span><span>Wireframes</span><span>User flows</span><span>Prototyping</span><span>Illustrator</span><span>Photoshop</span></div></div>
+      <div><h3 class="sk">Project management</h3><div class="pills"><span>Research planning</span><span>Prioritization</span><span>Team training</span><span>Documentation</span><span>Shipping an app end to end</span></div></div>
+    </div>
   </div>
 </section>
 
@@ -433,12 +450,6 @@ def home():
         <p>In every group I'm in, I end up planning things and keeping everyone moving, and I work best when people are counting on me. That's why I'm moving toward product and program management.</p>
         <p>Research taught me to ask why before jumping to a fix. Building kndi taught me what comes next: picking what to ship, cutting what doesn't matter, and checking whether people actually use it.</p>
         <p>Outside of work I play D&amp;D every week, recently finished running a 14-session campaign as Dungeon Master, and go to a lot of EDM shows, which is where kndi came from.</p>
-      </div>
-      <div class="skills">
-        <div><h3 class="sk">Research</h3><p>Study design, Interviews, Usability tests, Concept tests, Surveys, Heuristic evaluation, Competitive analysis, Personas</p></div>
-        <div><h3 class="sk">Data and code</h3><p>R, Python, SQL, JavaScript, Java, HTML/CSS, Git, AI coding tools (Claude Code), LLM automation</p></div>
-        <div><h3 class="sk">Design</h3><p>Figma, Miro, Wireframes, User flows, Prototyping, Illustrator, Photoshop</p></div>
-        <div><h3 class="sk">Project management</h3><p>Research planning, Prioritization, Team training, Documentation, Shipping an app end to end</p></div>
       </div>
     </div>
   </div>
