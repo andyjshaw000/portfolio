@@ -1,4 +1,4 @@
-"""Builds assets/Andy_Shaw_Resume.pdf from the latest General resume (Dec 2026: capitalized skill items, AI line).
+"""Builds assets/Andy_Shaw_Resume.pdf from the master resume doc's product management recipe (Dec 2026).
 
 The contact email comes from PORTFOLIO_EMAIL so it isn't stored in this script.
 Run: PORTFOLIO_EMAIL=you@example.com python3 build/resume.py
@@ -15,50 +15,50 @@ if not EMAIL:
     sys.exit("Set PORTFOLIO_EMAIL to the contact address for the resume, then rerun.")
 OUT = os.environ.get("OUT_DIR") or os.path.join(os.path.dirname(__file__), "..")
 
-SUMMARY = ("UX researcher with three years running studies end to end and turning findings into product decisions. "
-           "At Meta Reality Labs, ran 300+ audio perception experiments and built 90 surveys that collected 3,500+ responses. "
-           "Co-founded kndi, an iOS app with ~560 users.")
+SUMMARY = ("Wants to shape where a product goes, and has done it from the research side. "
+           "At Meta Reality Labs, ran 300+ participant sessions for AR/VR and smart glasses, and contributed to research that moved features into product development. "
+           "Co-founded kndi, a ~560-user iOS app, and reshaped its onboarding with a 251-user cohort study. "
+           "Looking for product, program, or UX research roles.")
 
+# Experience order follows the master doc's product management recipe: Meta, kndi, URI, Gopuff.
 JOBS = [
-    ("Human Subjects Research Assistant II", "Meta Reality Labs (contract via H10)", "Redmond, WA", "May 2024 - Nov 2026", [
-        "Helped move several features from prototyping into development by contributing to 8 research reports, one of which shaped an onboarding flow in the Meta AI app for smart glasses.",
-        "Owned the team's UX research work within four months, running studies independently from pilot to readout.",
-        "Collected 3,500+ responses across 13 research programs by building 90 survey instruments in Qualtrics.",
-        "Measured audio quality and effort with standard methods (MUSHRA, ITU-T P.800, P.835, NASA-TLX, SSQ12).",
-        "Narrowed 146 recruits to 98 reliable participants by building in headphone screeners, catch trials, and hidden references, and sized samples with power analysis.",
-        "Kept crowdsourced studies at 40 to 60 completions a week by running them end to end on Prolific and Qualtrics.",
-        "Built a tiered training curriculum and roles matrix so panel studies no longer depended on one person, then trained other assistants into it.",
-        "Consolidated 40+ documents into 10 role-based categories and wrote 101 of 113 revisions of the team wiki.",
-        "Automated document status tracking with an LLM and built a team knowledge chatbot and meeting-notes digest.",
+    ("Human Subjects Research Assistant II (UX research, audio)", "Meta Reality Labs (contract via H10)", "Redmond, WA", "May 2024 - Nov 2026", [
+        "Owned the team's UX work by month 4 and ran 300+ participant sessions across 30+ audio study designs.",
+        "Contributed to research reports for product and design teams. Findings from several moved features from prototyping into product development, and one informed onboarding in the Meta AI app for smart glasses.",
+        "Made the case for collecting data at 3 real venue types (cafe, bar, restaurant) instead of only office labs, showing the overfitting risk and splitting the cost across research programs.",
+        "Built 4 internal AI automations, including a knowledge chatbot that took routine equipment questions off the team and a digest that ended manual meeting notes.",
+        "Created a self-serve dashboard and recruitment funnel analysis from past study data to forecast data collection.",
     ]),
-    ("UX Moderator", "User Research International", "Redmond, WA", "Nov 2023 - May 2024", [
-        "Moderated 80+ usability studies, interviews, and benchmarks on prototype electronics for major tech clients.",
-        "Turned session data into client reports with prioritized findings and design recommendations.",
+    ("Co-founder, Product Manager, and Developer", "kndi (kndi.app), iOS app for festival crews", "Volunteer team of 6", "Apr 2026 - Present", [
+        "Reshaped onboarding after a 251-signup cohort study found day-0 group joiners return in week 1 at 44% vs 15%.",
+        "Shipped kndi to ~560 registered users with a 4.9-star App Store rating, writing 72% of all commits with AI coding tools.",
+        "Drove the React Native rebuild that made kndi run on Android as well as iOS, keeping parity across ~40 feature areas.",
+        "Prioritized a full-stack audit that confirmed 214 issues and fixed 172, including 5 database functions open to anyone.",
+    ]),
+    ("UX Moderator (6-month contract)", "User Research International", "Redmond, WA", "Nov 2023 - May 2024", [
+        "Moderated 80+ in-person usability studies, interviews, and benchmarks on prototype electronics in 6 months.",
+        "Synthesized session data into stakeholder reports for major tech clients with prioritized UX recommendations.",
+        "Led interviews independently, with findings going straight to the in-house UX researcher for client insights.",
     ]),
     ("UX Research Intern", "Gopuff", "Remote", "Jun 2022 - Aug 2022", [
-        "Led discovery research on Save For Later, a feature the team projected at about $16M in annual revenue.",
-        "Ran 4 mixed-methods studies at once with interviews, concept tests, usability tests, and competitive analysis.",
+        "Conducted discovery research on Save For Later through 6 combined interview and usability sessions. The team projected about $16M in annual revenue from reduced cart abandonment.",
+        "Guided how bundles look and work in the Gopuff app through 6 interviews and 6 concept tests. Most of the 6 recommendations were live by August 2023.",
+        "Benchmarked Gopuff's product page against 12 competitors and category leaders using Baymard Institute research. The redesigned page went live in August 2023.",
     ]),
 ]
 
-PROJECT = ("Co-founder and Top Contributor", "kndi, iOS app for festival crews (volunteer team)", "kndi.app", "Apr 2026 - Present", [
-    "Found that new users who join a group on day 0 return in week 1 at 44% vs 15%, from a cohort study of 251 signups, and reshaped onboarding around it.",
-    "Grew the app to ~560 users, leading product and engineering with AI coding tools (72% of all commits).",
-    "Led the rebuild from SwiftUI to React Native for iOS and Android, keeping parity across ~40 feature areas.",
-])
-
 EDUCATION = [
-    "B.S. in Human Centered Design &amp; Engineering (Human-Computer Interaction), Minor in Mathematics",
-    "Cum Laude  ·  GPA 3.88  ·  Dean's List  ·  Annual Dean's List 2021-2022",
-    "Coursework: Usability Research, User Research, HCI, Data Visualization, Statistics, Directed Research (2 quarters)",
+    "B.S. Human Centered Design &amp; Engineering (Human-Computer Interaction option), Minor in Mathematics",
+    "Cum Laude  ·  GPA 3.88  ·  Dean's List, 8 quarters",
+    "Coursework: Intro to Artificial Intelligence, Data Structures &amp; Algorithms, Intro to Data Visualization, Intro to User Research, UX Prototyping, Senior Capstone",
 ]
 
 SKILLS = [
-    ("Research", "Experimental design, Cohort analysis, Power analysis, Surveys, Interviews, Usability testing"),
-    ("Operations", "Prolific, Qualtrics, Ethnio, Dscout, UserTesting, REDCap, Recruiting and screening, Ethics review"),
-    ("Technical", "SQL, PostHog, R, Python, React Native, Supabase, Git, Figma, Excel"),
-    ("AI", "AI coding tools (Claude Code), LLM automation, AI chatbots"),
-    ("Audio", "Max/MSP, IRCAM Spat5, SenseLab, Ambisonics, Binaural rendering, Multichannel capture, Audacity, Reaper"),
+    ("Research", "Mixed methods, Qualitative interviewing, Usability testing, Survey and screener design, Statistical analysis"),
+    ("AI", "AI coding tools (Claude Code), AI agent automation, AI chatbots, LLM document parsing, Gemini"),
+    ("Technical", "R, Python, SQL, JavaScript, Java, HTML/CSS, React Native, Expo, Supabase, Postgres, PostHog, Git, Swift"),
+    ("Design", "Figma, Wireframes, User flows, Information architecture, Prototyping"),
+    ("Tools", "Qualtrics, Prolific, Ethn.io, Dscout, Figma, Microsoft 365 (Excel, SharePoint), Google Workspace"),
 ]
 
 
@@ -72,34 +72,40 @@ def job(title, org, loc, dates, bullets):
             f'<div class="sub">{esc(org)}  ·  {esc(loc)}</div><ul>{lis}</ul></div>')
 
 
+def link(text, href):
+    return f'<a href="{href}">{text}</a>'
+
+
 def page():
-    contact1 = f"Lynnwood, WA  ·  {html.escape(EMAIL)}"
-    contact2 = "linkedin.com/in/andyjshaw000  ·  github.com/andyjshaw000  ·  andyjshaw000.github.io/portfolio"
-    jobs = "".join(job(*j) for j in JOBS)
-    edu = "".join(f'<div class="{"" if i == 0 else "muted"}">{e}</div>' for i, e in enumerate(EDUCATION))
-    skills = "".join(f"<div><b>{k}:</b>  {esc(v)}</div>" for k, v in SKILLS)
+    contact = "  ·  ".join([
+        "Lynnwood, WA", "(206) 618-3862",
+        link(html.escape(EMAIL), "mailto:" + html.escape(EMAIL)),
+        link("linkedin.com/in/andyjshaw000", "https://www.linkedin.com/in/andyjshaw000"),
+        link("andyjshaw000.github.io/portfolio", "https://andyjshaw000.github.io/portfolio/"),
+    ])
+    jobs = "".join(job(*j) for j in JOBS).replace(
+        "kndi (kndi.app)", 'kndi (<a href="https://kndi.app">kndi.app</a>)')
+    edu = "".join(f'<div>{e}</div>' for e in EDUCATION)
+    skills = "".join(f"<div><b>{k}:</b> {esc(v)}</div>" for k, v in SKILLS)
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-@page {{ size: Letter; margin: 0.5in 0.72in; }}
-body {{ font-family: Arial, Helvetica, sans-serif; font-size: 9.6pt; line-height: 1.32; color: #111; margin: 0; }}
-h1 {{ font-size: 18pt; margin: 0 0 2px; text-align: center; letter-spacing: .5px; }}
-.contact {{ text-align: center; color: #333; }}
-h2 {{ font-size: 10pt; letter-spacing: 1px; border-bottom: 1px solid #111; margin: 9px 0 4px; padding-bottom: 1px; }}
+@page {{ size: Letter; margin: 0.5in 0.625in; }}
+body {{ font-family: Carlito, Calibri, sans-serif; font-size: 10.5pt; line-height: 1.2; color: #111; margin: 0; }}
+h1 {{ font-size: 16pt; margin: 0 0 2px; text-align: center; }}
+.contact {{ text-align: center; color: #595959; font-size: 9.5pt; }}
+h2 {{ font-size: 11pt; letter-spacing: .6px; color: #1F3864; border-bottom: 1px solid #1F3864; margin: 10px 0 3px; padding-bottom: 1px; }}
 .row {{ display: flex; justify-content: space-between; }}
-.row span {{ color: #444; }}
-.sub {{ font-style: italic; color: #333; }}
-.job {{ margin-bottom: 5px; }}
-ul {{ margin: 2px 0 0; padding-left: 16px; }}
-li {{ margin: 0 0 1px; }}
-.muted {{ color: #444; }}
+.row span {{ color: #595959; }}
+.sub {{ font-style: italic; color: #595959; }}
+.job {{ margin-bottom: 6px; }}
+ul {{ margin: 1px 0 0; padding-left: 15px; }}
+li {{ margin: 0; }}
 a {{ color: inherit; text-decoration: none; }}
 </style></head><body>
 <h1>Andy Shaw</h1>
-<div class="contact">{contact1}</div>
-<div class="contact">{contact2}</div>
+<div class="contact">{contact}</div>
 <h2>SUMMARY</h2><div>{esc(SUMMARY)}</div>
 <h2>EXPERIENCE</h2>{jobs}
-<h2>PROJECTS</h2>{job(*PROJECT)}
-<h2>EDUCATION</h2><div class="row"><b>University of Washington</b><span>June 2023</span></div>{edu}
+<h2>EDUCATION</h2><div class="row"><b>University of Washington</b><span>June 2023</span></div><div class="sub">Seattle, WA</div>{edu}
 <h2>SKILLS</h2>{skills}
 </body></html>"""
 
